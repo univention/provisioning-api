@@ -167,7 +167,7 @@ services:
       - "nats3"
     platform: linux/amd64
     container_name: "ldif-producer"
-    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldif-producer:latest@sha256:6ae06fadd55cd48f16e5306fabe5ebbbbda7b16b44e7d2ff63e3314d2b50708f"
+    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldif-producer:latest@sha256:da469030cad729aa3cd2b0c2edf0efb8f3b4c6250b810aa8d518a6b9ab15043b"
     # Can be uncommented to simplify local development.
     # build:
     #   dockerfile: ../container-ldap/docker/ldif-producer/Dockerfile
@@ -228,7 +228,7 @@ services:
 
   ldap-server:
     platform: linux/amd64
-    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-server:latest@sha256:342361eb76798da81ee85c7b4a7012189c30980a9686d59940d10ab853266084
+    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-server:latest@sha256:7b14ff6bab4b9108965e6279a20f47c250aaf45ec4cc5478c2be388e98c6661c
     container_name: "ldap-server"
     ulimits:
       nofile:
@@ -260,7 +260,7 @@ services:
       - 8001:80
 
   udm-rest-api: &udm-rest-api
-    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/udm-rest-api/udm-rest-api:latest@sha256:2b27e1995d34c90941eeadea3da65fbf41fc31dc566a53881539b3b6b05f8f69
+    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/udm-rest-api/udm-rest-api:latest@sha256:6a75d263021494944ce6e9921ab3536d193337384f545b533f6c641ae86f6a11
     container_name: "udm-rest-api"
     platform: "linux/amd64"
     ports:
