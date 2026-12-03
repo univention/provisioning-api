@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: 2024 Univention GmbH
 
 ARG UCS_BASE_IMAGE=gitregistry.knut.univention.de/univention/dev/projects/ucs-base-image/ucs-base-python
-ARG UCS_BASE_IMAGE_TAG=5.3.0-build.20261119@sha256:f5810786b9a4ed68f05cd8ecbd6fe547d241717ae855cf397ac57587603a2ab1
+ARG UCS_BASE_IMAGE_TAG=5.3.0-build.20261203@sha256:200636fcd37c4cdfb74a7d30fa2f02f4d72fa25178191192aa8b4e2f96352214
 ARG UCS_DISTROLESS_IMAGE=gitregistry.knut.univention.de/univention/dev/projects/ucs-base-image/ucs-distroless-python
-ARG UCS_DISTROLESS_IMAGE_TAG=5.3.0-build.20261119@sha256:eff017317b60195fd2881f16644461bb3b90bddbecb2c9772d20e06bd2128828
+ARG UCS_DISTROLESS_IMAGE_TAG=5.3.0-build.20261203@sha256:fe3583899b83bdc3a906bf21555289301437b9b79ce0de4be941d87b9c0e7974
 
 ###############################################
 # Stage 1: build dependencies and software
