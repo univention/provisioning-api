@@ -1,9 +1,9 @@
 dependencies:
 - name: nubus-common
   repository: oci://artifacts.software-univention.de/nubus/charts
-  version: 0.30.0
+  version: 0.30.2
 - name: nats
   repository: file://../nats
   version: 0.8.1
-digest: sha256:aeb7d6f695c22f0fdbba339cc69902ae35fe93a17693802a41533b34e950a6ee
-generated: "2026-11-16T09:39:35.880295623+01:00"
+digest: sha256:4e2dcff1c4972bd6be628e25534e85b6e6fcbaf0e647e6034a273cab755d86ea
+generated: "2026-12-04T03:37:52.229741097Z"
