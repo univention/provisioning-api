@@ -1,3 +1,9 @@
+univention-provisioning-service (2.1.1) UNRELEASED; urgency=medium
+
+  * Bug #60266: UCS 5.2-8 version bump
+
+ -- Rehema Owino <rehema.owino@univention.de>  Fri, 04 Dec 2026 14:49:06 +0300
+
 univention-provisioning-service (2.1.0) unstable; urgency=medium
 
   * Add a server password change hook that reinitializes the
