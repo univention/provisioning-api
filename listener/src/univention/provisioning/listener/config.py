@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2024 Univention GmbH
-import os
 from functools import lru_cache
 from typing import Any, Callable, Dict, Tuple
 
@@ -30,11 +29,15 @@ def ucr_ldap_producer_settings(settings: BaseSettings) -> Dict[str, Any]:
         "terminate_listener_on_exception": ucr.get("nats/terminate_listener_on_exception", False),
     }
 
-    nats_password_file = ucr.get("nats/passwordfile", "/etc/nats/provisioning-listener.secret")
+    nats_password_file = ucr.get("nats/passwordfile") or "/etc/nats/provisioning-listener.secret"
 
-    if os.path.exists(nats_password_file):
+    try:
         with open(nats_password_file) as f:
             conf["nats_password"] = f.read().strip()
+    except FileNotFoundError:
+        pass
+    except OSError as exc:
+        raise RuntimeError(f"Cannot read NATS password file {nats_password_file!r}: {exc.strerror}") from exc
 
     return conf
 

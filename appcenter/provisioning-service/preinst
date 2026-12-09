@@ -112,20 +112,39 @@ def _generate_missing_secrets(existing_secrets, required_keys):
     return updated, existing_secrets
 
 
+def _makedirs_traversable(path):
+    """Create the missing directories of path as root:root 0755, independent of the umask."""
+    missing = []
+    while path and not os.path.isdir(path):
+        missing.append(path)
+        path = os.path.dirname(path)
+    for directory in reversed(missing):
+        os.mkdir(directory)
+        os.chown(directory, 0, 0)
+        os.chmod(directory, 0o755)
+
+
 def setup_listener():
     ucr_update(ucr, {"nats/user": "listener-module"})
 
-    os.makedirs(os.path.dirname(LISTENER_SECRETS_FILE), exist_ok=True)
+    # Must match the path the listener reads in univention.provisioning.listener.config.
+    listener_secrets_file = ucr.get("nats/passwordfile") or LISTENER_SECRETS_FILE
+    listener_secrets_dir = os.path.dirname(listener_secrets_file)
+    _makedirs_traversable(listener_secrets_dir)
+    # Repair a pre-existing default directory
+    if listener_secrets_dir == os.path.dirname(LISTENER_SECRETS_FILE):
+        os.chown(listener_secrets_dir, 0, 0)
+        os.chmod(listener_secrets_dir, 0o755)
     with open(SECRETS_FILE) as f:
         listener_password = json.load(f)["NATS_PASSWORD"]
 
-        with open(LISTENER_SECRETS_FILE, "w") as fl:
+        with open(listener_secrets_file, "w") as fl:
             fl.write(listener_password)
 
         user_info = pwd.getpwnam("listener")
         uid = user_info.pw_uid
-        os.chown(LISTENER_SECRETS_FILE, uid, 0)
-        os.chmod(LISTENER_SECRETS_FILE, stat.S_IRUSR | stat.S_IWUSR)
+        os.chown(listener_secrets_file, uid, 0)
+        os.chmod(listener_secrets_file, stat.S_IRUSR | stat.S_IWUSR)
 
 
 def create_nats_conf():
