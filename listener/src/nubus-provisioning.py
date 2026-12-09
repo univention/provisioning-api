@@ -26,7 +26,12 @@ class LdapListener(ListenerModuleHandler):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.settings = ldap_producer_settings()
+        try:
+            self.settings = ldap_producer_settings()
+        except Exception as error:
+            # No kill_listener_process(): it needs self.settings, and a restart would hit the same error.
+            self.logger.error("Failed to load the listener settings: %s", error)
+            raise
         try:
             self.mq: MessageQueuePort = MessageQueueNatsAdapter(self.settings)
             self._ensure_queue_exists()

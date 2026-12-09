@@ -1,8 +1,12 @@
 univention-provisioning-service (2.1.1) UNRELEASED; urgency=medium
 
+  [ Rehema Owino ]
   * Bug #60266: UCS 5.2-8 version bump
 
- -- Rehema Owino <rehema.owino@univention.de>  Fri, 04 Dec 2026 14:49:06 +0300
+  [ Enock kipsang ]
+  * Fix listener failing to read its NATS password under a restrictive umask.
+
+ -- Enock kipsang <enock.kipsang@univention.de>  Thu, 10 Dec 2026 11:54:52 +0300
 
 univention-provisioning-service (2.1.0) unstable; urgency=medium
 
