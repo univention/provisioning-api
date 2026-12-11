@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # SPDX-FileCopyrightText: 2024 Univention GmbH
 
+import logging
 from copy import deepcopy
 from unittest.mock import AsyncMock, call
 
@@ -120,6 +121,23 @@ class TestSubscriptionService:
 
         sub_service.sub_db.get_dict_value.assert_called_once_with(SUBSCRIPTION_NAME, BucketName.subscriptions)
         assert sub_service.sub_db.put_value.call_count == 2  # credentials, subscription
+
+    async def test_add_subscription_does_not_log_the_password(self, sub_service: SubscriptionService, caplog):
+        sub_service.sub_db.get_dict_value = AsyncMock(return_value=None)
+        sub_service.sub_db.get_list_value = AsyncMock(return_value=[])
+        sub_service.sub_db.put_value = AsyncMock(return_value=None)
+        new_sub = NewSubscription(
+            name=SUBSCRIPTION_NAME,
+            realms_topics=GROUPS_REALMS_TOPICS,
+            request_prefill=True,
+            password="s3cr3t-subscription-password",
+        )
+
+        with caplog.at_level(logging.DEBUG):
+            await sub_service.register_subscription(new_sub)
+
+        assert SUBSCRIPTION_NAME in caplog.text
+        assert "s3cr3t-subscription-password" not in caplog.text
 
     async def test_get_subscription_not_found(self, sub_service):
         sub_service.sub_db.get_dict_value = AsyncMock(return_value=None)
