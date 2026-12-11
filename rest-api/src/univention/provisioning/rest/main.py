@@ -81,8 +81,10 @@ async def startup_task():
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    exc_str = f"{exc}".replace("\n", " ").replace("   ", " ")
-    logger.error("%s: %s", request, exc_str)
+    # Allowlist the error fields: "input" carries the submitted values, and no password may reach the log or response.
+    errors = [{"loc": err["loc"], "msg": err["msg"], "type": err["type"]} for err in exc.errors()]
+    exc_str = str(errors)
+    logger.error("%s %s: %s", request.method, request.url.path, exc_str)
     content = {"status_code": status.HTTP_422_UNPROCESSABLE_ENTITY, "message": exc_str, "data": None}
     return JSONResponse(content=content, status_code=status.HTTP_422_UNPROCESSABLE_ENTITY)
 
