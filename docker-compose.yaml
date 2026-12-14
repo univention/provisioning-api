@@ -167,7 +167,7 @@ services:
       - "nats3"
     platform: linux/amd64
     container_name: "ldif-producer"
-    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldif-producer:latest@sha256:472b0b008cb94a77c258f29203336cc1ffecc7a10f3034c33e7bfba3b496cd47"
+    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldif-producer:latest@sha256:b83a2e6f79cc05dce70e0decb8fa04e4fc1b11add99d271dc45767cc53fff4f2"
     # Can be uncommented to simplify local development.
     # build:
     #   dockerfile: ../container-ldap/docker/ldif-producer/Dockerfile
@@ -228,7 +228,7 @@ services:
 
   ldap-server:
     platform: linux/amd64
-    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-server:latest@sha256:4916e209897392a68bc0f16d33c2421225b2e0874432cb15589c25b1175a366c
+    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-server:latest@sha256:f8051bdb73355e5741011b9d032fbed3026231f905cbf602563a4de8a5b0cf8c
     container_name: "ldap-server"
     ulimits:
       nofile:
