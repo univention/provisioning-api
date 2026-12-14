@@ -67,7 +67,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8
 ENV UV_LINK_MODE=copy \
     UV_COMPILE_BYTECODE=1 \
     UV_PYTHON_DOWNLOADS=never \
-    UV_PYTHON=python3.11
+    UV_PYTHON=python3.13
 
 COPY ./backends /app/backends
 COPY ./common /app/common
@@ -119,7 +119,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/listener/.venv/lib/python3.11/site-packages
+    PYTHONPATH=/app/listener/.venv/lib/python3.13/site-packages
 
 COPY ./listener/src/nubus-provisioning.py /usr/lib/univention-directory-listener/system/
 

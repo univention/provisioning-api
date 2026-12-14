@@ -39,7 +39,7 @@ dev = [
 ]
 
 # One lock for every image, so a package can never resolve to two different
-# versions across the release. listener (Python 3.11 only) and e2e_tests keep
+# versions across the release. listener and e2e_tests keep
 # their own locks. See docs/simplify/README.md (W11).
 [tool.uv.workspace]
 members = [
