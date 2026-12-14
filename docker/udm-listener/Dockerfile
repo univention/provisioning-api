@@ -46,7 +46,6 @@ COPY --from=deb_builder \
 RUN \
   apt-get --assume-yes --verbose-versions --no-install-recommends install \
   /root/univention-directory-listener_*.deb \
-  python3-distutils \
   python3-univention-directory-manager && \
   awk \
   '/^Package: univention-directory-listener$/{ while(!/^Version: /){getline} print $2 }' \
