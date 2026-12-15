@@ -131,3 +131,6 @@ class LdapListener(ListenerModuleHandler):
                 self.logger.error("Failed to kill the parent process %r", error)
                 # Process may have already terminated or we don't have permission
                 continue
+
+
+handle_every_delete = LdapListener.config.get_active()
