@@ -4,7 +4,7 @@
 # Inspired by: https://hynek.me/articles/docker-uv/
 
 ARG UCS_BASE_IMAGE=gitregistry.knut.univention.de/univention/dev/projects/ucs-base-image/ucs-base
-ARG UCS_BASE_IMAGE_TAG=5.2.7-build.20261210@sha256:4795b420a4c8df8ac4c19ab3ef39fd8f96fae96b3e3209a8981aa9ada92eae62
+ARG UCS_BASE_IMAGE_TAG=5.2.8-build.20261217@sha256:127b8e23e37bea502e6c33ceadcf6dcfcf40c41e45b3c4146786bc9efefb0f5d
 
 ###############################################
 # Stage 1: build dependencies and software
