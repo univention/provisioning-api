@@ -107,7 +107,7 @@ A Helm chart for the Univention Portal Provisioning API
 | waitForDependency.image.pullPolicy | string | `nil` |  |
 | waitForDependency.image.registry | string | `nil` |  |
 | waitForDependency.image.repository | string | `"nubus/images/wait-for-dependency"` |  |
-| waitForDependency.image.tag | string | `"0.36.25@sha256:450275de2df6e32c749a0ceb19cd5a3da80cd6da4152e5719a1b212ad35b94dd"` |  |
+| waitForDependency.image.tag | string | `"0.36.26@sha256:21e8ad120246fabbceac9da284e3c9243ed6b859eccb55139f5e18b70356a6c3"` |  |
 | waitForDependency.resources.limits.cpu | string | `"500m"` |  |
 | waitForDependency.resources.limits.memory | string | `"512Mi"` |  |
 | waitForDependency.resources.requests.cpu | string | `"100m"` |  |
