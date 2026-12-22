@@ -75,6 +75,8 @@
       ],
       "groupName": "NATS",
       "semanticCommitScope": "nats",
+      // common-renovate limits docker-compose.yaml updates to Mondays, which would hold back the whole group.
+      "schedule": ["at any time"],
       "prBodyNotes": [
         "cc @jlohmer @fbest @ccastens @fbotner @jconde @ekipsang"
       ],
