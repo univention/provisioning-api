@@ -216,7 +216,7 @@ A Helm Chart that deploys the provisioning services
 | registerConsumers.image.pullPolicy | string | `nil` |  |
 | registerConsumers.image.registry | string | `""` |  |
 | registerConsumers.image.repository | string | `"nubus/images/wait-for-dependency"` |  |
-| registerConsumers.image.tag | string | `"0.36.26@sha256:21e8ad120246fabbceac9da284e3c9243ed6b859eccb55139f5e18b70356a6c3"` |  |
+| registerConsumers.image.tag | string | `"0.36.27@sha256:0ccdb19b87cb18ba6ed1f2c3bad28d681cd7d47234dc9032882c50d77bf3b0f3"` |  |
 | registerConsumers.jsonSecretName | string | `""` |  |
 | registerConsumers.podAnnotations | object | `{}` |  |
 | registerConsumers.provisioningApiBaseUrl | string | `""` |  |

@@ -122,7 +122,7 @@ waitForDependency:
     registry: null
     pullPolicy: null
     repository: "nubus/images/wait-for-dependency"
-    tag: "0.36.26@sha256:21e8ad120246fabbceac9da284e3c9243ed6b859eccb55139f5e18b70356a6c3"
+    tag: "0.36.27@sha256:0ccdb19b87cb18ba6ed1f2c3bad28d681cd7d47234dc9032882c50d77bf3b0f3"
 
 # -- In seconds, time the given to the pod needs to terminate gracefully.
 # Ref: https://kubernetes.io/docs/concepts/workloads/pods/pod/#termination-of-pods
