@@ -167,7 +167,7 @@ services:
       - "nats3"
     platform: linux/amd64
     container_name: "ldif-producer"
-    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldif-producer:latest@sha256:f9fcd8e9e009879f358ae59ad0a42cdeab8f7d1d361df5629639611fe10f6b2f"
+    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldif-producer:latest@sha256:01a40eb3cea691cd90eb589b6e847b4b35b58362eaaffc75e4edc4808e85d82d"
     # Can be uncommented to simplify local development.
     # build:
     #   dockerfile: ../container-ldap/docker/ldif-producer/Dockerfile
@@ -215,7 +215,7 @@ services:
 
   ldap-notifier:
     platform: linux/amd64
-    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-notifier:latest@sha256:871bf175c6a23f173500dc7b9f3c4b441e44c3ce33d30c1facfa999f6d488b8d
+    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-notifier:latest@sha256:fd2a4b59e3ed6ad0c36ef64606f85c05cee564d435bbbf36a3e76fda9a7acf28
     container_name: "ldap-notifier"
     depends_on:
       ldap-server:
@@ -228,7 +228,7 @@ services:
 
   ldap-server:
     platform: linux/amd64
-    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-server:latest@sha256:2bc7a7a4be334ef50245b3004796c7235913d9fad574ae2505e04d7571b78811
+    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/ldap/ldap-server:latest@sha256:452c60ee2ac570072d113a3a035d40840d1bc159c2b30a75d02d88d9b5f1ec8b
     container_name: "ldap-server"
     ulimits:
       nofile:
@@ -260,7 +260,7 @@ services:
       - 8001:80
 
   udm-rest-api: &udm-rest-api
-    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/udm-rest-api/udm-rest-api:latest@sha256:709aa00270d6a2e5b7b78f9ed37519a6df905cd12eb7b0c01861aa2fa5bf4825
+    image: gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/udm-rest-api/udm-rest-api:latest@sha256:cb8e21ca770bf2786cdc39e61db64dd875f2ee5cfcd9a848a94f70f1134e2e02
     container_name: "udm-rest-api"
     platform: "linux/amd64"
     ports:
@@ -314,7 +314,7 @@ services:
       - "./e2e_tests/e2e_settings.json.example:/app/e2e_tests/e2e_settings.json:ro"
 
   test-chart-provisioning:
-    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/common-helm/testrunner:0.30.4@sha256:ba5745426bc2486c1404bce21362c1bdc8f34df9cb48e519dfd4ed8c2fb1769c"
+    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/common-helm/testrunner:0.30.5@sha256:285016db800b8431842a832d56346bc91f2c734ab0d964657483d498410b47ad"
     pull_policy: "if_not_present"
     command: "pytest tests/helm/chart"
     profiles:
@@ -324,7 +324,7 @@ services:
       - "./tests/chart/provisioning/:/app/tests/helm/chart"
 
   test-chart-udm-listener:
-    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/common-helm/testrunner:0.30.4@sha256:ba5745426bc2486c1404bce21362c1bdc8f34df9cb48e519dfd4ed8c2fb1769c"
+    image: "gitregistry.knut.univention.de/univention/dev/nubus-for-k8s/common-helm/testrunner:0.30.5@sha256:285016db800b8431842a832d56346bc91f2c734ab0d964657483d498410b47ad"
     pull_policy: "if_not_present"
     command: "pytest tests/helm/chart"
     profiles:
