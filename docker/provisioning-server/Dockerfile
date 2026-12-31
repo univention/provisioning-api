@@ -7,10 +7,10 @@
 # process with the container command; see docs/simplify/README.md (W2).
 
 ARG UCS_BASE_IMAGE=gitregistry.knut.univention.de/univention/dev/projects/ucs-base-image/ucs-base-python
-ARG UCS_BASE_IMAGE_TAG=5.3.0-build.20261224@sha256:6ead5f2345db71942738dc898ddee9d1abf7d47863a8282c6458f5a7a88b30cd
+ARG UCS_BASE_IMAGE_TAG=5.3.0-build.20261231@sha256:037f3e370cb8b018862ac9f0086616201a544465a35c757da70b04999da3b405
 
 ARG UCS_DISTROLESS_IMAGE=gitregistry.knut.univention.de/univention/dev/projects/ucs-base-image/ucs-distroless-python
-ARG UCS_DISTROLESS_IMAGE_TAG=5.3.0-build.20261224@sha256:4d8784734dbf464fd266c58d9b4998c578f7eebeccdb16dbb74aaeebe08b8006
+ARG UCS_DISTROLESS_IMAGE_TAG=5.3.0-build.20261231@sha256:4d8784734dbf464fd266c58d9b4998c578f7eebeccdb16dbb74aaeebe08b8006
 
 ###############################################
 # Stage 1: build dependencies and software
